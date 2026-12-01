@@ -47,6 +47,14 @@
 | [templates/SOUL-specialist.md](templates/SOUL-specialist.md) | QA·리뷰·보안 같은 업무봇 (작업자가 빌려 쓰는 역할 정의) |
 | [templates/memory-topic.md](templates/memory-topic.md) | 기억 주제 파일 (Why·How to apply) |
 
+## 함께 쓰면 좋은 플러그인
+
+- **[Bot Metrics](https://github.com/ngoclinh93qt/orca-bot-metrics)** (`ngoclinh93qt.bot-metrics`, 커뮤니티 플러그인): 봇별 토큰 사용처(시작 문맥, 도구 출력, 다시 읽기, 할 일 없이 끝난 실행)를 이 PC의 Claude Code·Codex 기록에서 집계합니다(외부 전송 없음, Antigravity·Grok은 미집계). `token-diet`와 `weekly-improvement`의 근거 측정에 씁니다.
+  ```sh
+  orca plugin install ngoclinh93qt.bot-metrics
+  ```
+  (코드가 실행되는 플러그인이라 처음 실행 시 권한 확인이 한 번 뜹니다. Orca 앱의 **Settings → Plugins**에서도 바로 설치할 수 있습니다.)
+
 ## 전체 구성을 따라 해 보고 싶다면
 
 관리 봇 1개 → 프로젝트마다 PM → 전문 분야마다 업무봇 구조로 쓰는 법은 [PLAYBOOK.md 11장](PLAYBOOK.md#11-처음-시작하는-순서)에 순서대로 있습니다.
