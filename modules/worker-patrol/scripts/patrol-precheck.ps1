@@ -5,7 +5,7 @@
 # Any error or unknown value -> exit 0 (fail open, so a stuck worker is never missed).
 # Keep this file ASCII only: Windows PowerShell 5.1 misreads UTF-8 without BOM.
 # Orca runs prechecks with the system console code page (e.g. CP949): force UTF-8 or non-ASCII text in `orca --json` breaks ConvertFrom-Json.
-# Use: --precheck "powershell -NoProfile -ExecutionPolicy Bypass -File <bot folder>\skills\pm-common\scripts\patrol-precheck.ps1 -Bot ""<PM name>"""
+# Use: --precheck "powershell -NoProfile -ExecutionPolicy Bypass -File <bot folder>\skills\worker-patrol\scripts\patrol-precheck.ps1 -Bot ""<PM name>"""
 param([string]$Bot = "", [int]$IdleMinutes = 30, [int]$MaxIdleMinutes = 90)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
