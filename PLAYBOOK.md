@@ -86,7 +86,7 @@ flowchart LR
   A -. "고칠 점은 status 로" .-> M["총관리자"]
 ```
 
-- 원본은 총관리자 폴더에만 있다. 바꾸면 `scripts/sync-skills.ps1` 을 돌려 모든 봇에 복사한다.
+- 원본은 총관리자 폴더에만 있다. 바꾸면 `skills/shared-skills-sync/scripts/sync-skills.ps1` 을 돌려 모든 봇에 복사한다.
 - 다른 봇은 복사본을 고치지 않는다. 고칠 점은 총관리자에게 `orca orchestration send --to bot:총관리자 --type status` 로 알린다.
 - 공통 스킬은 2~3개로 나눈다: **모든 봇 공통**(bot-common), **PM 공통**(pm-common), **PR 검증**(pr-verify).
 - 프로젝트 하나에만 해당하는 규칙은 공통 스킬에 넣지 않고 그 PM 의 SOUL 에 넣는다.
@@ -261,7 +261,7 @@ flowchart TD
 ```
 orca automations create --bot "<PM>" --name "<프로젝트> 작업자 순찰" \
   --trigger "*/30 * * * *" --runs-in new \
-  --precheck "powershell -NoProfile -ExecutionPolicy Bypass -File <봇 폴더>\skills\pm-common\scripts\patrol-precheck.ps1 -Bot ""<PM>""" \
+  --precheck "powershell -NoProfile -ExecutionPolicy Bypass -File <봇 폴더>\skills\worker-patrol\scripts\patrol-precheck.ps1 -Bot ""<PM>""" \
   --prompt "<순찰 지시문>"
 ```
 
@@ -362,7 +362,7 @@ orca automations create --bot "<PM>" --name "<프로젝트> 작업자 순찰" \
 2. 필요한 모듈(`modules/`)을 골라 총관리자 폴더 `skills/` 에 넣고 자기 환경에 맞게 고친다. 이게 공통 규칙 원본이 된다.
 3. 프로젝트마다 PM 봇을 만든다(`templates/SOUL-pm.md`). 프로젝트 저장소를 Orca 에 등록하고 기준 브랜치를 정한다(`orca repo add`, `orca repo set-base-ref`).
 4. 자주 필요한 전문 분야(QA·리뷰·보안·DBA·디자인·문구 등)마다 업무봇을 만든다(`templates/SOUL-specialist.md`). Home 으로 일을 받지 않고 작업자가 폴더를 읽어 쓰는 방식이다.
-5. `scripts/sync-skills.ps1` 의 대상 목록을 채우고 실행한다.
+5. `skills/shared-skills-sync/scripts/sync-skills.ps1` 의 대상 목록을 채우고 실행한다.
 6. PM 마다 순찰(precheck 포함)과 매일 새 대화 자동화를 만든다. 업무봇 둘러보기는 끈다.
 7. 총관리자에 주간 개선 점검 자동화를 만든다. Bot Metrics 를 설치한다.
 8. 한 주 돌려 보고 숫자를 본 뒤, 10장 형식으로 다듬는다.

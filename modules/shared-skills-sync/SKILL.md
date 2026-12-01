@@ -19,7 +19,7 @@ description: 여러 봇이 함께 지키는 규칙을 원본 한 곳에 두고 �
 
 ## 원본과 복사
 
-- 원본은 관리 봇 폴더 `skills/` 에만 둔다. 바꾸면 `scripts/sync-skills.ps1` 로 모든 봇에 복사한다(대상 목록은 스크립트 안).
+- 원본은 관리 봇 폴더 `skills/` 에만 둔다. 바꾸면 `skills/shared-skills-sync/scripts/sync-skills.ps1` 로 모든 봇에 복사한다(대상 목록은 스크립트 안).
 - 다른 봇은 복사본을 고치지 않는다. 고칠 점은 관리 봇에 `orca orchestration send --to bot:<관리 봇> --type status`.
 - 한 봇에만 해당하는 규칙은 공통 스킬이 아니라 그 봇 SOUL 에.
 - 새 봇이 생기면 복사 대상에 더한다.
