@@ -4,6 +4,18 @@ AI 에이전트가 사용자의 `MEMORY.md`에 기록된 적용 버전과 이 �
 
 ---
 
+## v1.2 (2026-12-04)
+
+커뮤니티 공유와 첫 화면 이해도를 높이고, 순찰 precheck 스크립트를 문서와 100% 일치시켰습니다.
+
+| 대상 모듈 / 문서 | 핵심 한 줄 요약 |
+|---|---|
+| `README.md` | **첫 화면 개편 & 범용 10줄 룰 추가:** 상단에 한 줄 가치 제안, 순수 PC 실측 Before/After 요약표, 3층+일회용 작업자 Mermaid 구조도를 배치하고, Orca 없이 Claude Code·Codex·Antigravity·Grok에 바로 붙여 쓰는 **범용 10줄 룰** 섹션 추가. |
+| `AI-SETUP.md` | **0단계(`git clone --depth 1`) 추가:** 웹 페이지만 읽어 `modules/*/SKILL.md`·스크립트를 놓치는 문제를 막기 위해 임시 폴더에 전체 클론(또는 zip) 후 적용·삭제하는 0단계 추가 및 버전 마커 예시 `v1.2` 갱신. |
+| `modules/worker-patrol/scripts/patrol-precheck.ps1` | **조기 감지 2종 실제 구현:** `SKILL.md`에 명시된 ① `activity`가 `waiting on its background task`로 15분+ 머물며 대상 PR CI가 이미 완료/머지/종료된 경우, ② `worker-read` 비-사용자 출력에 `command not found`가 2회 이상 반복되는 경우를 PowerShell 5.1(ASCII·UTF-8·fail-open)로 구현해 문서와 코드 100% 일치. |
+
+---
+
 ## v1.1 (2026-12-04)
 
 AI 자동 세팅 프로토콜과 12월 실측 기반 토큰 최적화 팁을 추가했습니다.

@@ -8,6 +8,23 @@
 
 ---
 
+## 0단계: 플레이북 전체 확보 (로컬 임시 복제)
+
+웹 페이지(`README.md`나 `AI-SETUP.md`)만 읽으면 `modules/*/SKILL.md` 본문과 `scripts/`·`templates/` 파일을 놓치기 쉽습니다. 작업을 시작하기 전에 먼저 플레이북 저장소 전체를 임시 폴더에 받아 로컬에서 모든 파일을 읽고, 적용이 끝나면 임시 폴더를 삭제합니다.
+
+- **권장 (`git clone --depth 1`):**
+  ```sh
+  # macOS / Linux
+  git clone --depth 1 https://github.com/seungmin-lee-dev/orca-bot-playbook.git /tmp/orca-bot-playbook
+
+  # Windows (PowerShell)
+  git clone --depth 1 https://github.com/seungmin-lee-dev/orca-bot-playbook.git "$env:TEMP\orca-bot-playbook"
+  ```
+- **`git`이 없는 환경:** GitHub 저장소의 `Download ZIP` (`https://github.com/seungmin-lee-dev/orca-bot-playbook/archive/refs/heads/main.zip`)을 임시 폴더에 내려받아 압축을 풉니다.
+- **정리:** 5~6단계 적용·기록을 마친 뒤 임시 폴더(`/tmp/orca-bot-playbook` 또는 `$env:TEMP\orca-bot-playbook`)를 삭제합니다.
+
+---
+
 ## 1단계: 환경 스캔 (읽기 전용)
 
 사용자에게 질문하기 전에 먼저 아래를 읽어 현재 환경을 파악합니다.
@@ -89,11 +106,11 @@
 적용이 끝나면 사용자의 주 봇(또는 관리 봇) `MEMORY.md`에 버전 마커를 한 줄 기록합니다.
 
 ```markdown
-- YYYY-MM-DD orca-bot-playbook v1.1 적용 (프리셋: <프리셋명>, 모듈: one-shot-workers, token-diet, ...)
+- YYYY-MM-DD orca-bot-playbook v1.2 적용 (프리셋: <프리셋명>, 모듈: one-shot-workers, token-diet, ...)
 ```
 
 ### 추후 사용자가 "새 팁 확인해 줘"라고 요청할 때
-1. `MEMORY.md`에서 마지막 적용 버전(예: `v1.1`)과 설치된 모듈 목록을 읽습니다.
+1. `MEMORY.md`에서 마지막 적용 버전(예: `v1.2`)과 설치된 모듈 목록을 읽습니다.
 2. 플레이북의 [CHANGELOG.md](CHANGELOG.md)를 읽어 **적용 버전 이후 추가된 항목만** 추립니다.
 3. 새 항목이 없으면 `"현재 최신 버전(vX.Y)이 적용되어 있습니다."`라고 한 줄로 답합니다.
 4. 새 항목이 있으면 사용자의 현재 봇 구성·OS·설치 모듈에 해당하고 아직 미적용인 팁만 골라 **대상 모듈·핵심 효과·변경 내용**을 요약해 제안합니다.
