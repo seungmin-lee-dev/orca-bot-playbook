@@ -11,11 +11,13 @@ description: 결과물이 나오는 일(코드·조사·문서·점검·시안)�
 
 ## 규칙
 
-- Home 은 받기·조율·짧은 답만. 결과물이 나오는 일은 작업자로.
-  - 코드: `orca orchestration worker-start --item <n> --repo <프로젝트> --worktree new-child --agent <에이전트> --spec-file <지시문>`
+- Home(및 주제별 대화 탭)은 받기·조율·짧은 답만. 결과물이 나오는 일은 작업자로.
+  - 코드: `orca orchestration worker-start --item <n> --repo <프로젝트> --worktree new-child --agent <에이전트> --task-title "🤖 [워커·<담당>] <한국어 짧은 제목>" --spec-file <지시문>`
   - 코드와 무관한 일: `--worktree current`
+  - **작업자 탭 구분 제목:** `--worktree current` 작업자는 봇 폴더 안에 탭으로 열려 사용자 대화 탭과 섞일 수 있으므로 `--task-title "🤖 [워커·<담당>] <한국어 짧은 제목>"` 을 반드시 붙인다.
 - 다른 봇 Home 에 일을 보내지 않는다. `send --chat new` 도 쓰지 않는다(닫을 수 없는 탭이 쌓인다). 그 봇의 전문성이 필요하면 작업자 지시문 첫 줄에 "`<봇 폴더>`의 SOUL.md·MEMORY.md·skills 를 읽고 `<담당>`으로 일한다".
 - 작업자를 띄우면 기다리지 않고 턴을 끝낸다. 결과는 메일로 온다.
+- **작업자 세션 내 CI 대기 금지:** 개발 작업자는 로컬 테스트·린트·푸시·PR 열기(또는 수정 푸시)까지만 하고, 세션 안에서 `gh pr checks --watch` 나 폴링 루프로 원격 CI를 기다리지 않고 즉시 종료·보고한다. 원격 CI 대기는 PM 이 `orca automations create --once --on "github.ci_finished subject=<owner/repo>#<PR>"` 0토큰 이벤트로 이어받는다.
 - 가능한 일부터 바로 병렬로. 순서는 앞 결과가 꼭 필요한 검증과 공유 파일 최종 머지에만 둔다.
 - 작업자 하나 = 기능 하나. 끝나면 `orca orchestration worker-release` 하고 다음 기능은 새 작업자. 같은 PR 의 리뷰 수정만 기존 작업자에게.
 
@@ -23,7 +25,8 @@ description: 결과물이 나오는 일(코드·조사·문서·점검·시안)�
 
 목표, 프로젝트·대상 head, 범위·제약, 읽을 스킬, 완료 기준, 보고할 근거. 그리고 아래 고정 문장 중 맞는 것.
 
-- `연 PR 은 머지 가능 상태(필수 체크 통과, 리뷰 지적 해결)까지 책임진다. PR 본문 첫 줄은 'Orca 할 일 <n>'.`
+- **개발 워커 최상단 가드:** `도구·토큰 가드: 파일 조회·수정은 Read/Edit 우선(Bash cat/sed 금지), 수정 중간에는 변경 파일 단위 테스트만, 전체 lint/tsc/전체 테스트는 푸시 직전 마지막 1회만, 20KB+ 로그 출력 금지.`
+- `로컬 테스트·린트·푸시·PR 열기까지만 하고 세션 안에서 gh pr checks --watch 로 CI를 기다리지 말고 즉시 종료·보고한다. PR 본문 첫 줄은 'Orca 할 일 <n>'.`
 - `PR 코멘트 첫 줄은 '<이모지> [<담당>] <한 줄 결론> · head <짧은 커밋>'.` (사람 계정으로 달려도 누가 썼는지 보인다)
 - `보고 맨 끝에 '교훈 제안' 1~3줄(없으면 '없음'). 봇 기억 파일은 직접 고치지 않는다.`
 

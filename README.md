@@ -2,10 +2,31 @@
 
 여러 Orca 봇을 한 팀처럼 굴리면서 **빠르게, 토큰은 적게, 사람은 꼭 필요한 결정만** 하도록 다듬어 온 운영 방식입니다.
 
-봇 스타일은 사람마다 다르니 통째로 가져가지 마세요. 아래 모듈 중 **내 문제에 맞는 것만** 골라 내 봇에 넣으면 됩니다. 각 모듈은 혼자서도 동작하는 Orca 스킬입니다.
+- 왜 이렇게 하는지(겪은 문제와 실측 숫자)는 [PLAYBOOK.md](PLAYBOOK.md), 버전별 새 팁은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+- 환경: 2026-11~12 Orca 데스크톱(Windows·macOS·Linux), Claude Code·Codex·Antigravity(Gemini)·Grok 에이전트. 기본 스크립트는 PowerShell(`.ps1`)이며, macOS/Linux에서는 [AI-SETUP.md](AI-SETUP.md) 안내에 따라 동등한 `.sh`로 치환해 씁니다.
 
-- 왜 이렇게 하는지(겪은 문제와 실측 숫자)는 [PLAYBOOK.md](PLAYBOOK.md)에 있습니다.
-- 환경: 2026-11~12 Orca 데스크톱(Windows), Claude Code·Codex·Antigravity(Gemini)·Grok 에이전트. 스크립트는 PowerShell 입니다.
+## AI에게 링크만 주고 세팅하기
+
+직접 문서를 다 읽지 않아도, 아래 프롬프트를 복사해 내 Orca 봇에게 보내면 [AI-SETUP.md](AI-SETUP.md) 절차에 따라 **현재 환경 스캔 → 3가지 질문 → 맞춤 프리셋 설치·토큰 누수 정리 → 승인 후 적용**까지 진행합니다.
+
+- **처음 세팅할 때:**
+  ```text
+  https://github.com/seungmin-lee-dev/orca-bot-playbook 의 AI-SETUP.md 를 읽고 내 Orca 봇 환경을 스캔한 뒤, 나에게 맞는 프리셋과 토큰 최적화 세팅을 제안·적용해 줘.
+  ```
+- **나중에 새 팁만 업데이트할 때:**
+  ```text
+  https://github.com/seungmin-lee-dev/orca-bot-playbook 의 CHANGELOG.md 를 확인해서 내 MEMORY.md 에 적힌 버전 이후로 추가된 새 팁만 골라 제안해 줘.
+  ```
+
+## 도입 프리셋 3종
+
+봇 스타일은 사람마다 다르니 통째로 가져가지 말고, 내 상황에 맞는 프리셋이나 모듈만 골라 쓰세요. 각 모듈은 혼자서도 동작하는 Orca 스킬입니다.
+
+| 프리셋 | 추천 대상 | 포함 모듈 |
+|---|---|---|
+| **입문 팩** | 봇 1~2개, 가볍게 시작 | `one-shot-workers` · `token-diet` · `owner-escalation` |
+| **프로젝트 팩** | 프로젝트별 PM + 전문 업무봇 다중 운영 | 입문 팩 + `pr-verify` · `item-lifecycle` · `home-daily-reset` · `shared-skills-sync` (+ 자동화 희망 시 `worker-patrol` · `weekly-improvement` · `pc-resources`) |
+| **극한 절약 팩** | 토큰 한도가 빠듯하거나 비용 최소화 | `token-diet` · `model-fallback` · `one-shot-workers` · `home-daily-reset` · `worker-patrol`(precheck) · `pr-verify`(검토 묶음·증분 재리뷰) |
 
 ## 모듈 고르기
 
